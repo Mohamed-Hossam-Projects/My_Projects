@@ -777,7 +777,7 @@ function renderSystem(fetch = true) {
     <div class="panel span-12"><div class="panel-head"><h2>Service status</h2><button class="btn btn-ghost btn-sm" id="recheck">Re-check now</button></div>
       <div class="svc-grid">${cards}</div>
       <p class="muted small panel-pad" style="padding-top:0">If a service is down, the assistant still answers with a recoverable message and shows which part could not be retrieved. Nothing crashes.</p></div>
-    <div class="panel"><div class="panel-head"><h2>Integration contract (Member 4 → Member 5)</h2><span class="muted small">ui/agent_client.py</span></div>
+    <div class="panel"><div class="panel-head"><h2>Integration contract</h2><span class="muted small">ui/agent_client.py</span></div>
       <pre class="code">from agent.graph import run_agent
 
 result = run_agent(user_text, conversation_state)

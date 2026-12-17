@@ -1,6 +1,6 @@
 """The single doorway from the UI into the LangGraph agent.
 
-Integration contract (Member 4 -> Member 5):
+Integration contract:
 
     from agent.graph import run_agent
     result = run_agent(user_text, conversation_state)
@@ -43,7 +43,7 @@ def _load() -> AgentFn:
         if _agent_fn is not None:
             return _agent_fn
         try:
-            from agent.graph import run_agent  # Member 4's public API
+            from agent.graph import run_agent
         except Exception as exc:  # pragma: no cover - depends on the environment
             _import_error = f"{type(exc).__name__}: {exc}"
             raise AgentUnavailable(_import_error) from exc

@@ -1,4 +1,4 @@
-"""UI smoke tests (Member 5). They use a fake agent, so they need neither Ollama nor Neo4j.
+"""UI smoke tests. They use a fake agent, so they need neither Ollama nor Neo4j.
 
 Covers the definition of done in the task pack:
 * a new user can submit a question and see the agent response          (happy path)

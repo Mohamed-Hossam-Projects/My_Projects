@@ -136,7 +136,7 @@ def _error(result: dict) -> dict:
         "code": code,
         "service": service,
         "message": friendly,
-        # validation text from M1's ML function is safe and useful to show the user
+        # Validation text from the ML function is safe and useful to show the user
         "detail": data.get("message") if tool == "predict_credit_risk" else None,
         "missing": list(data.get("missing") or []),
         "unverified": list(data.get("unverified") or []),

@@ -1,9 +1,9 @@
-"""Read-only project overview for the "Insights" view: what each teammate's component holds.
+"""Read-only project overview for the "Insights" view.
 
-* ML (Member 1): dataset statistics computed from ml/credit_risk_dataset.csv and the evaluation
+* ML: dataset statistics computed from ml/credit_risk_dataset.csv and the evaluation
   table documented in ml/README.md.
-* RAG (Member 2): the corpus catalogue in rag/source_register.csv.
-* Graph (Member 3): the schema defined in knowledge_graph/seed_graph.py.
+* RAG: the corpus catalogue in rag/source_register.csv.
+* Graph: the schema defined in knowledge_graph/seed_graph.py.
 
 This is documentation of the project's data, not an answer to a user question, so it does not
 go through the agent and it never runs the model, a vector search or a graph query.

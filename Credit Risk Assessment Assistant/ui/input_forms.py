@@ -1,9 +1,8 @@
 """UI-level input validation and the field schema used to render input forms.
 
-Scope (from the Member 5 task pack): the UI checks *basic types and empty submissions only*.
-Authoritative feature validation (ranges, allowed values, missing fields) stays with Member 1's
-``predict_credit_risk`` function, which the agent calls. The UI never fills in a value the user
-did not type: every field it sends comes from a form input the user filled in.
+The UI checks basic types and empty submissions only. Authoritative feature validation
+(ranges, allowed values, and missing fields) stays with ``predict_credit_risk``. The UI never
+fills in a value the user did not type: every field it sends comes from a form input the user filled in.
 
 Form values are turned into a plain-language message and sent to the agent, so the agent's
 provenance check (``agent/provenance.py``) can trace every value back to the user's own words.

@@ -58,7 +58,7 @@ DESCRIPTION = (
 
 
 def build_langchain_tool():
-    """For M4: register with llm.bind_tools([...]) or ToolNode([...])."""
+    """Create the graph query tool for the agent tool registry."""
     from langchain_core.tools import StructuredTool
 
     return StructuredTool.from_function(query_lending_graph, name=TOOL, description=DESCRIPTION)
