@@ -79,8 +79,20 @@ except Exception:
     TKCALENDAR_AVAILABLE = False
 
 # Configure logging
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIRS = {
+    'data': os.path.join(PROJECT_DIR, 'outputs', 'data'),
+    'charts': os.path.join(PROJECT_DIR, 'outputs', 'charts'),
+    'reports': os.path.join(PROJECT_DIR, 'outputs', 'reports'),
+    'models': os.path.join(PROJECT_DIR, 'outputs', 'models'),
+    'database': os.path.join(PROJECT_DIR, 'outputs', 'database'),
+    'logs': os.path.join(PROJECT_DIR, 'outputs', 'logs'),
+}
+for output_dir in OUTPUT_DIRS.values():
+    os.makedirs(output_dir, exist_ok=True)
+
 logging.basicConfig(
-    filename='sentiment_app.log',
+    filename=os.path.join(OUTPUT_DIRS['logs'], 'sentiment_app.log'),
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
@@ -844,7 +856,7 @@ class ChartGenerator:
 
 class DatabaseManager:
     def __init__(self):
-        self.db_path = 'sentiment_analysis.db'
+        self.db_path = os.path.join(OUTPUT_DIRS['database'], 'sentiment_analysis.db')
         self.init_database()
 
     def init_database(self):
@@ -1556,8 +1568,11 @@ Polarity Standard Deviation: {stats.get('polarity_std', 0):.3f}
         if not self.data_processor.is_model_trained:
             messagebox.showwarning("Warning", "Please train a model first.")
             return
-        file_path = filedialog.asksaveasfilename(defaultextension=".joblib",
-                                                 filetypes=[("Joblib files", "*.joblib"), ("All files", "*.*")])
+        file_path = filedialog.asksaveasfilename(
+            defaultextension=".joblib",
+            filetypes=[("Joblib files", "*.joblib"), ("All files", "*.*")],
+            initialdir=OUTPUT_DIRS['models']
+        )
         if not file_path:
             return
         try:
@@ -1683,7 +1698,8 @@ Polarity Standard Deviation: {stats.get('polarity_std', 0):.3f}
 
         file_path = filedialog.asksaveasfilename(
             defaultextension=".png",
-            filetypes=[("PNG files", "*.png"), ("PDF files", "*.pdf"), ("SVG files", "*.svg"), ("JPEG files", "*.jpg")]
+            filetypes=[("PNG files", "*.png"), ("PDF files", "*.pdf"), ("SVG files", "*.svg"), ("JPEG files", "*.jpg")],
+            initialdir=OUTPUT_DIRS['charts']
         )
         if file_path:
             try:
@@ -1698,7 +1714,10 @@ Polarity Standard Deviation: {stats.get('polarity_std', 0):.3f}
         if df is None:
             messagebox.showwarning("Warning", "Please load data first.")
             return
-        directory = filedialog.askdirectory(title="Select Folder to Save Charts")
+        directory = filedialog.askdirectory(
+            title="Select Folder to Save Charts",
+            initialdir=OUTPUT_DIRS['charts']
+        )
         if not directory:
             return
         try:
@@ -1724,7 +1743,8 @@ Polarity Standard Deviation: {stats.get('polarity_std', 0):.3f}
         file_path = filedialog.asksaveasfilename(
             defaultextension=".pdf",
             filetypes=[("PDF files", "*.pdf")],
-            title="Save PDF Bundle"
+            title="Save PDF Bundle",
+            initialdir=OUTPUT_DIRS['reports']
         )
         if not file_path:
             return
@@ -1790,7 +1810,8 @@ Polarity Standard Deviation: {stats.get('polarity_std', 0):.3f}
 
         file_path = filedialog.asksaveasfilename(
             defaultextension=".html",
-            filetypes=[("HTML files", "*.html"), ("Text files", "*.txt"), ("JSON files", "*.json")]
+            filetypes=[("HTML files", "*.html"), ("Text files", "*.txt"), ("JSON files", "*.json")],
+            initialdir=OUTPUT_DIRS['reports']
         )
         if not file_path:
             return
@@ -1965,7 +1986,8 @@ SENTIMENT DISTRIBUTION
 
         file_path = filedialog.asksaveasfilename(
             defaultextension=".csv",
-            filetypes=[("CSV files", "*.csv"), ("Excel files", "*.xlsx"), ("JSON files", "*.json")]
+            filetypes=[("CSV files", "*.csv"), ("Excel files", "*.xlsx"), ("JSON files", "*.json")],
+            initialdir=OUTPUT_DIRS['data']
         )
         if not file_path:
             return

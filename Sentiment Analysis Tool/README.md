@@ -42,4 +42,13 @@ The application recognizes a text column containing names such as `review`, `tex
 
 ## Output
 
-The project can generate analysis exports and visual reports. Generated files may include sentiment tables, charts, PDFs, logs, and persisted model artifacts.
+Generated files are organized under `outputs/` next to `main.py`, regardless of the directory used to launch the app:
+
+- `outputs/data/`: exported review data
+- `outputs/charts/`: saved charts
+- `outputs/reports/`: reports and PDF chart bundles
+- `outputs/models/`: saved machine-learning models
+- `outputs/database/`: analysis history database
+- `outputs/logs/`: application log
+
+Save dialogs open in the matching folder by default. You can still choose another location in a dialog.
