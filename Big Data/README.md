@@ -67,4 +67,5 @@ The exact Spark package and JAR versions may need to match the installed Spark a
 
 ## Data Notes
 
-The CSV dataset is split across `Dataset/dataset_part_1.csv`, `dataset_part_2.csv`, and `dataset_part_3.csv`. Replace placeholder database credentials before using the scripts outside this workspace.
+The CSV dataset is split across `Dataset/dataset_part_1.csv`, `dataset_part_2.csv`, and `dataset_part_3.csv`. 
+Replace placeholder database credentials before using the scripts outside this workspace.
