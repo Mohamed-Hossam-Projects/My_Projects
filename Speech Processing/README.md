@@ -32,4 +32,5 @@ Open `Data Preprocessing.ipynb` first, then run an individual model notebook.
 
 ## Reproducibility
 
-Notebook ordering, dataset paths, random seeds, and dependency versions are important for reproducible results. Preserve the `processed_data` directory if the notebooks use the generated arrays.
+Notebook ordering, dataset paths, random seeds, and dependency versions are important for reproducible results. 
+Preserve the `processed_data` directory if the notebooks use the generated arrays.
